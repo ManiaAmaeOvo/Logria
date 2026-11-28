@@ -2,7 +2,7 @@
 
 [简体中文](CHANGELOG.zh-CN.md)
 
-## Unreleased — 1.4.4 (Android build 19)
+## 1.4.4 — 2026-11-28 (Android build 20)
 
 - Collapsed exercise cards follow the touch position when dragged.
 - Tap an exercise name to replace it in that slot. The set count stays in place.

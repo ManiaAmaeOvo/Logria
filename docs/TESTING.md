@@ -1,6 +1,9 @@
-# 1.4.3 testing guide
+# 1.4.4 testing guide
 
-Use public 1.4.3 build 18 for shared testing. The 153-test suite covers collapsed
+Use public 1.4.4 build 20 for shared testing. The 154-test suite covers drag
+alignment, in-place replacement with confirmation, and English and pinyin initials.
+
+The 1.4.3 build 18 suite covers collapsed
 drag rows, explicit draft saving, timing across resume and undo/redo, timed draft
 backups, and ordering cardio before or after strength by activity time.
 

@@ -1,5 +1,16 @@
 # Release process
 
+## 1.4.4 build 20
+
+Public build of the local build 19 exercise editor improvements. Release notes
+are in `docs/releases/1.4.4.md`. The release assets are `logria-v1.4.4-android.apk`
+and `SHA256SUMS`.
+
+All 154 tests passed, along with static analysis, formatting, and the APK build.
+The Android emulator upgraded from build 19 and launched build 20 with the
+existing signing certificate. The APK SHA-256 is
+`6c3c30f55648362ee265b303dd6b6bddb79c358a58dcf894485d3cd2fa15ff88`.
+
 ## 1.4.3 build 18
 
 Public build of the local build 17 features. The Android versionCode is 18.
@@ -133,7 +144,7 @@ The universal APK is `build/app/outputs/flutter-apk/app-release.apk`. It include
 the supported Android ABIs. A debug APK remains available through
 `flutter build apk --debug` for local development.
 
-For versions 1.0.0 through 1.4.3, release mode uses the existing local development
+For versions 1.0.0 through 1.4.4, release mode uses the existing local development
 signing certificate. This preserves update compatibility with earlier test APKs
 from this machine. It is not a production Google Play signing setup. CI-produced
 APKs use that runner's development certificate and are not interchangeable
@@ -145,12 +156,12 @@ keystore or signing credentials to Git.
 
 ## Publish
 
-After checks pass, commit the release, tag `v1.4.3`, push the branch and tag, then
+After checks pass, commit the release, tag `v1.4.4`, push the branch and tag, then
 create a GitHub release with the APK, its SHA-256 checksum and release notes.
 Release attachments should contain binaries/checksums only, never user databases.
 
-The 1.4.3 assets are `logria-v1.4.3-android.apk` and `SHA256SUMS`. Publish
-`docs/releases/1.4.3.md` as the bilingual release notes, and set it as the
+The 1.4.4 assets are `logria-v1.4.4-android.apk` and `SHA256SUMS`. Publish
+`docs/releases/1.4.4.md` as the bilingual release notes, and set it as the
 latest stable release. Confirm the uploaded APK digest matches the local checksum.
 
 ## Upgrade from 1.0.0
