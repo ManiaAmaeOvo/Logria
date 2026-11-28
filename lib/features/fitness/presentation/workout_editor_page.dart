@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/fitness_repository.dart';
 import '../domain/exercise_variant.dart';
 import 'exercise_variant_dialog.dart';
+import 'exercise_picker.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/record_day.dart';
 import '../../../core/numeric_expression.dart';
@@ -56,6 +57,7 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
       widget.existingWorkout == null && widget.onSave == null;
   bool _compactDrag = false;
   int? _dragPointer;
+  double? _dragTouchY;
   Timer? _restoreCards;
   Future<void> _writes = Future.value();
   late final DateTime _recordDate = RecordDay.dateOnly(
@@ -141,6 +143,7 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
     if (_dragPointer != null) return;
     _restoreCards?.cancel();
     _dragPointer = event.pointer;
+    _dragTouchY = event.position.dy;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _compactDrag = true);
   }
@@ -469,6 +472,10 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
                   child: ReorderableListView(
                     buildDefaultDragHandles: false,
                     onReorderItem: _reorder,
+                    dragBoundaryProvider: (_) {
+                      final touchY = _dragTouchY;
+                      return touchY == null ? null : _CenterOnDragTouch(touchY);
+                    },
                     proxyDecorator: (child, index, animation) => Align(
                       alignment: Alignment.topCenter,
                       child: _ExerciseCard.compactCard(
@@ -543,6 +550,7 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
                           input: _exercises[index],
                           compact: _compactDrag,
                           onHoldHandle: _holdHandle,
+                          onReplace: () => _replaceExercise(_exercises[index]),
                           onSetEdited: _editedSet,
                           onUseLast:
                               _lastRecords[_exercises[index].name] == null
@@ -651,54 +659,32 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
     }
   }
 
-  Future<void> _addExercise() async {
+  Future<_ExerciseSelection?> _chooseExercise({bool replacing = false}) async {
     final l10n = AppLocalizations.of(context)!;
     final existing = await widget.repository.listExercises();
-    if (!mounted) return;
-
-    _ExerciseSelection? selection;
-    if (existing.isNotEmpty) {
-      selection = await showModalBottomSheet<_ExerciseSelection>(
-        context: context,
-        showDragHandle: true,
-        builder: (context) => SafeArea(
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              ListTile(title: Text(l10n.chooseExercise)),
-              for (final exercise in existing)
-                ListTile(
-                  leading: const Icon(Icons.fitness_center),
-                  title: Text(exercise.name),
-                  onTap: () => Navigator.pop(
-                    context,
-                    _ExerciseSelection(
-                      exercise.name,
-                      true,
-                      baseName: exerciseVariant(
-                        exercise.name,
-                        exercise.notes,
-                      ).base,
-                      note: exerciseVariant(exercise.name, exercise.notes).note,
-                    ),
-                  ),
-                ),
-              ListTile(
-                leading: const Icon(Icons.add),
-                title: Text(l10n.enterNewExercise),
-                onTap: () =>
-                    Navigator.pop(context, const _ExerciseSelection('', true)),
-              ),
-            ],
-          ),
-        ),
+    if (!mounted) return null;
+    if (existing.isEmpty) return _askForNewExercise('');
+    final picked = await pickExercise(
+      context,
+      presets: existing,
+      title: replacing ? l10n.replaceExercise : l10n.chooseExercise,
+      createLabel: l10n.enterNewExercise,
+    );
+    if (picked == null || !mounted) return null;
+    if (picked.exercise case final exercise?) {
+      final variant = exerciseVariant(exercise.name, exercise.notes);
+      return _ExerciseSelection(
+        exercise.name,
+        true,
+        baseName: variant.base,
+        note: variant.note,
       );
-      if (selection == null) return;
     }
+    return _askForNewExercise(picked.query);
+  }
 
-    if (selection == null || selection.name.isEmpty) {
-      selection = await _askForNewExercise();
-    }
+  Future<void> _addExercise() async {
+    final selection = await _chooseExercise();
     if (selection == null || !mounted) return;
 
     final input = _ExerciseInput(selection);
@@ -712,10 +698,54 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
     _changed();
   }
 
-  Future<_ExerciseSelection?> _askForNewExercise() async {
+  Future<void> _replaceExercise(_ExerciseInput old) async {
+    final selection = await _chooseExercise(replacing: true);
+    if (selection == null || !mounted || selection.name == old.name) return;
+    final l = AppLocalizations.of(context)!;
+    if (old.sets.any(
+      (s) => [
+        s.weight,
+        s.reps,
+        s.rir,
+        s.notes,
+      ].any((c) => c.text.trim().isNotEmpty),
+    )) {
+      final accepted = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l.replaceExercise),
+          content: Text(l.replaceExerciseHint(old.name, selection.name)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l.replaceExercise),
+            ),
+          ],
+        ),
+      );
+      if (accepted != true || !mounted) return;
+    }
+    final replacement = _ExerciseInput(selection, setCount: old.sets.length);
+    await _loadLastRecord(replacement);
+    final index = _exercises.indexOf(old);
+    if (!mounted || index < 0) {
+      replacement.dispose();
+      return;
+    }
+    _listen(replacement);
+    setState(() => _exercises[index] = replacement);
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    _changed();
+  }
+
+  Future<_ExerciseSelection?> _askForNewExercise(String initial) async {
     return showDialog<_ExerciseSelection>(
       context: context,
-      builder: (context) => const _NewExerciseDialog(),
+      builder: (context) => _NewExerciseDialog(initial: initial),
     );
   }
 
@@ -905,6 +935,22 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage>
   }
 }
 
+/// The collapsed row's layout moves after pointer-down. Use the original touch
+/// to center the proxy and Flutter's insertion geometry at the same position.
+class _CenterOnDragTouch extends DragBoundaryDelegate<Rect> {
+  _CenterOnDragTouch(this.touchY);
+
+  final double touchY;
+  double? _dy;
+
+  @override
+  bool isWithinBoundary(Rect draggedObject) => true;
+
+  @override
+  Rect nearestPositionWithinBoundary(Rect draggedObject) =>
+      draggedObject.translate(0, _dy ??= touchY - draggedObject.center.dy);
+}
+
 class _ExerciseCard extends StatelessWidget {
   const _ExerciseCard({
     super.key,
@@ -918,6 +964,7 @@ class _ExerciseCard extends StatelessWidget {
     required this.onUseLast,
     required this.compact,
     required this.onHoldHandle,
+    required this.onReplace,
     required this.onSetEdited,
   });
 
@@ -931,6 +978,7 @@ class _ExerciseCard extends StatelessWidget {
   final VoidCallback? onUseLast;
   final bool compact;
   final ValueChanged<PointerDownEvent> onHoldHandle;
+  final VoidCallback onReplace;
   final VoidCallback onSetEdited;
 
   static Widget compactCard(BuildContext context, String name) => Card(
@@ -978,9 +1026,29 @@ class _ExerciseCard extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Text(
-                    input.name,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  child: Tooltip(
+                    message: l10n.replaceExercise,
+                    child: InkWell(
+                      onTap: onReplace,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 12,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                input.name,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                            const Icon(Icons.expand_more, size: 18),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 IconButton(
@@ -1251,14 +1319,15 @@ class _ExerciseSelection {
 }
 
 class _NewExerciseDialog extends StatefulWidget {
-  const _NewExerciseDialog();
+  const _NewExerciseDialog({required this.initial});
+  final String initial;
 
   @override
   State<_NewExerciseDialog> createState() => _NewExerciseDialogState();
 }
 
 class _NewExerciseDialogState extends State<_NewExerciseDialog> {
-  final TextEditingController _controller = TextEditingController();
+  late final _controller = TextEditingController(text: widget.initial);
 
   @override
   void dispose() {
@@ -1305,12 +1374,12 @@ class _NewExerciseDialogState extends State<_NewExerciseDialog> {
 }
 
 class _ExerciseInput {
-  _ExerciseInput(_ExerciseSelection selection)
+  _ExerciseInput(_ExerciseSelection selection, {int setCount = 1})
     : name = selection.name,
       baseName = selection.baseName ?? selection.name,
       variantNote = selection.note,
       saveAsPreset = selection.saveAsPreset,
-      sets = [_SetInput()];
+      sets = List.generate(setCount, (_) => _SetInput());
 
   _ExerciseInput.fromPlan(PlanExerciseData data)
     : name = data.exercise.name,

@@ -292,17 +292,19 @@ void main() {
       final key = await draft(repo, ['Bench', 'Row']);
       await open(t, repo, 'en');
       final handles = find.byType(ReorderableDragStartListener);
-      final start = t.getCenter(handles.first);
+      // The second expanded card is far below its compact slot.
+      final start = t.getCenter(handles.last);
       final gesture = await t.startGesture(start);
       await t.pump();
       expect(find.byType(TextField), findsNothing);
-      final end = t.getCenter(find.text('Row'));
-      expect(end.dy - t.getCenter(find.text('Bench')).dy, lessThan(80));
-      await gesture.moveBy(const Offset(0, 24));
+      final end = t.getCenter(find.text('Bench'));
+      expect(start.dy - t.getCenter(find.text('Row')).dy, greaterThan(150));
+      await gesture.moveBy(const Offset(0, -24));
       await t.pump(const Duration(milliseconds: 100));
-      await gesture.moveTo(Offset(start.dx, end.dy));
+      expect(t.getCenter(find.text('Row')).dy, closeTo(start.dy - 24, 2));
+      await gesture.moveTo(Offset(start.dx, end.dy + 20));
       await t.pump(const Duration(milliseconds: 300));
-      await gesture.moveTo(Offset(start.dx, end.dy + 100));
+      await gesture.moveTo(Offset(start.dx, end.dy - 40));
       await t.pump(const Duration(seconds: 1));
       await gesture.up();
       await t.pump(const Duration(milliseconds: 500));
@@ -325,4 +327,56 @@ void main() {
       await t.pumpWidget(const SizedBox());
     },
   );
+
+  testWidgets('tap an exercise to replace it in place using initials search', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(420, 1000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = FitnessRepository(db);
+    await repo.activateTemplate(builtInTrainingPlanTemplates.first);
+    await repo.createExercisePreset('Barbell Bench Press');
+    await repo.createExercisePreset('高位下拉');
+    final key = await draft(repo, ['Bench', 'Row']);
+    await open(t, repo, 'en');
+    await t.tap(find.text('Bench'));
+    await settle(t);
+    final search = find.byKey(const ValueKey('exercise-search'));
+    final create = find.text('Enter a new exercise');
+    expect(create, findsOneWidget);
+    expect(t.getTopLeft(create).dy, lessThan(t.getTopLeft(search).dy));
+    await t.enterText(search, 'BBP');
+    await t.pumpAndSettle();
+    expect(find.text('Barbell Bench Press'), findsOneWidget);
+    expect(find.text('高位下拉'), findsNothing);
+    await t.enterText(search, 'gwxl');
+    await t.pumpAndSettle();
+    expect(find.text('Barbell Bench Press'), findsNothing);
+    expect(create, findsOneWidget);
+    await t.tap(find.text('高位下拉'));
+    await settle(t);
+    await t.tap(find.text('Cancel'));
+    await settle(t);
+    expect(find.text('Bench'), findsOneWidget);
+    expect(find.text('40'), findsWidgets);
+    await t.tap(find.text('Bench'));
+    await settle(t);
+    await t.tap(find.text('高位下拉'));
+    await settle(t);
+    await t.tap(find.widgetWithText(FilledButton, 'Replace exercise'));
+    await settle(t);
+    await t.tap(find.byTooltip('Save draft'));
+    await settle(t);
+    final saved = jsonDecode((await repo.readSetting(key))!) as List;
+    expect(saved.map((entry) => entry['name']), ['高位下拉', 'Row']);
+    expect(saved.first['sets'], hasLength(1));
+    expect(saved.first['sets'][0]['weight'], '');
+    expect(saved.last['sets'][0]['weight'], '40');
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
 }

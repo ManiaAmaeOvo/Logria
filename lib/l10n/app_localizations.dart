@@ -1652,6 +1652,30 @@ abstract class AppLocalizations {
   /// **'Drag to reorder exercises'**
   String get reorderExercises;
 
+  /// No description provided for @searchExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or initials'**
+  String get searchExercises;
+
+  /// No description provided for @noMatchingExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching exercises'**
+  String get noMatchingExercises;
+
+  /// No description provided for @replaceExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace exercise'**
+  String get replaceExercise;
+
+  /// No description provided for @replaceExerciseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace {oldName} with {newName}? This clears the old exercise\'s set entries and keeps its position and number of sets.'**
+  String replaceExerciseHint(Object newName, Object oldName);
+
   /// No description provided for @saveWorkoutDraft.
   ///
   /// In en, this message translates to:

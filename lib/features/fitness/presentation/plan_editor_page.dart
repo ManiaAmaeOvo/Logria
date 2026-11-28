@@ -7,6 +7,7 @@ import '../data/fitness_repository.dart';
 import '../domain/training_cycle.dart';
 import '../domain/exercise_variant.dart';
 import 'exercise_variant_dialog.dart';
+import 'exercise_picker.dart';
 import '../../../l10n/app_localizations.dart';
 
 class PlanEditorPage extends StatefulWidget {
@@ -384,42 +385,24 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
   Future<void> _addExercise(String dayId) async {
     final presets = await widget.repository.listExercises();
     if (!mounted) return;
-    final selection = await showModalBottomSheet<Exercise?>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            ListTile(
-              title: Text(AppLocalizations.of(context)!.choosePresetExercise),
-            ),
-            for (final exercise in presets)
-              ListTile(
-                title: Text(exercise.name),
-                leading: const Icon(Icons.fitness_center),
-                onTap: () => Navigator.pop(context, exercise),
-              ),
-            ListTile(
-              title: Text(AppLocalizations.of(context)!.createExercisePreset),
-              leading: const Icon(Icons.add),
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
+    final l = AppLocalizations.of(context)!;
+    final selection = await pickExercise(
+      context,
+      presets: presets,
+      title: l.choosePresetExercise,
+      createLabel: l.createExercisePreset,
     );
-    if (!mounted) return;
-    String? exerciseId = selection?.id;
-    if (selection == null) {
+    if (!mounted || selection == null) return;
+    var exerciseId = selection.exercise?.id;
+    if (exerciseId == null) {
       final name = await _textDialog(
-        title: AppLocalizations.of(context)!.newExercisePreset,
-        initial: '',
+        title: l.newExercisePreset,
+        initial: selection.query,
       );
       if (name == null || name.isEmpty || !mounted) return;
       exerciseId = await widget.repository.createExercisePreset(name);
     }
-    if (exerciseId == null || !mounted) return;
+    if (!mounted) return;
     final target = await _targetDialog();
     if (target == null) return;
     await widget.repository.addPlanExercise(

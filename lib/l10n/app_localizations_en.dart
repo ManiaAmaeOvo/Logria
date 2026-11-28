@@ -876,6 +876,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reorderExercises => 'Drag to reorder exercises';
 
   @override
+  String get searchExercises => 'Search by name or initials';
+
+  @override
+  String get noMatchingExercises => 'No matching exercises';
+
+  @override
+  String get replaceExercise => 'Replace exercise';
+
+  @override
+  String replaceExerciseHint(Object newName, Object oldName) {
+    return 'Replace $oldName with $newName? This clears the old exercise\'s set entries and keeps its position and number of sets.';
+  }
+
+  @override
   String get saveWorkoutDraft => 'Save draft';
 
   @override

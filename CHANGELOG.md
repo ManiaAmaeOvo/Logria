@@ -2,6 +2,14 @@
 
 [简体中文](CHANGELOG.zh-CN.md)
 
+## Unreleased — 1.4.4 (Android build 19)
+
+- Collapsed exercise cards follow the touch position when dragged.
+- Tap an exercise name to replace it in that slot. The set count stays in place.
+  Confirm before clearing any filled set fields.
+- Search exercise names, English word initials and Chinese pinyin initials in
+  the workout and plan editors. The new exercise action stays above the results.
+
 ## 1.4.3 — 2026-11-25 (Android build 18)
 
 - Holding an exercise drag handle collapses the set controls to a name-only list.

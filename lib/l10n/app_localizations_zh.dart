@@ -834,6 +834,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reorderExercises => '拖动调整动作顺序';
 
   @override
+  String get searchExercises => '搜索动作名或拼音首字母';
+
+  @override
+  String get noMatchingExercises => '没有匹配的动作';
+
+  @override
+  String get replaceExercise => '替换动作';
+
+  @override
+  String replaceExerciseHint(Object newName, Object oldName) {
+    return '将「$oldName」替换为「$newName」？原动作的组数据将清空，位置和组数将保留。';
+  }
+
+  @override
   String get saveWorkoutDraft => '临时保存';
 
   @override
