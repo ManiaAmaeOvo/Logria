@@ -13,7 +13,12 @@ Logria is an independent project and does not share a repository or data with Su
 [Changelog](CHANGELOG.md) · [English manual](docs/USER_GUIDE.md) ·
 [中文使用说明](docs/USER_GUIDE.zh-CN.md) · [MIT License](LICENSE)
 
-## Version 1.4.4 (Android build 20)
+## Version 1.5.0 (Android build 21)
+
+Open the **Training timer** from the stopwatch icon in the top bar. Run a quick
+countdown, save interval presets, or build a named routine by dragging intervals
+and nested loop groups into order. Android keeps the routine and its end sounds
+running during screen lock.
 
 Version **1.4.4 build 20** keeps exercise cards under the finger during drag,
 allows in-place replacement, and searches exercise names by text, English
@@ -113,10 +118,10 @@ Android 7.0/API 24 or later is required. Android 16/arm64 has been checked local
 The published APK runs in release mode but uses the existing development
 signing certificate to allow updates from earlier test APKs from this machine.
 It is not a production Google Play release. See [release details](docs/RELEASE.md).
-To upgrade from earlier releases or local builds, install **1.4.4 build 20** over
-the existing app without uninstalling or clearing storage. The signing identity
-is unchanged; additive migrations through schema 6 preserve existing records. Keep your data on
-the device. Version 1.4.0 adds full backup/restore and dated JSON analysis export.
+To upgrade from earlier releases or local builds, install **1.5.0 build 21** over
+the existing app without uninstalling or clearing storage. The release uses the
+existing signing certificate and SQLite schema 7. Full backups include timer
+presets.
 
 ## Local data and privacy
 

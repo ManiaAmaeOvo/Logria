@@ -7,6 +7,7 @@ import '../../features/fitness/presentation/fitness_page.dart';
 import '../../features/nutrition/presentation/nutrition_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../../features/today/presentation/today_page.dart';
+import '../../features/timers/presentation/training_timers_page.dart';
 import '../../l10n/app_localizations.dart';
 
 class LogriaShell extends StatefulWidget {
@@ -73,6 +74,15 @@ class _LogriaShellState extends State<LogriaShell> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: l.timerTitle,
+            icon: const Icon(Icons.timer_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => TrainingTimersPage(database: widget.database),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: l.settings,
             icon: const Icon(Icons.settings_outlined),

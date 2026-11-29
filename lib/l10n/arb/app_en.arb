@@ -412,5 +412,118 @@
   "userManualHint": "Offline instructions · English / 简体中文",
   "kg": "kg",
   "editDay": "Rename day",
-  "restSlotDescription": "This planned rest slot can be taken earlier during a cycle."
+  "restSlotDescription": "This planned rest slot can be taken earlier during a cycle.",
+  "timerTitle": "Training timer",
+  "timerQuick": "Quick countdown",
+  "timerIntervals": "Interval presets",
+  "timerRoutines": "Timer routines",
+  "timerNewInterval": "New interval",
+  "timerNewRoutine": "New routine",
+  "timerEditInterval": "Edit interval",
+  "timerEditRoutine": "Edit routine",
+  "timerNoIntervals": "Save a countdown to reuse it in a routine.",
+  "timerNoRoutines": "Build a routine from your saved intervals.",
+  "timerName": "Name",
+  "timerNameRequired": "Enter a name (up to 80 characters).",
+  "timerMinutes": "Minutes",
+  "timerSeconds": "Seconds",
+  "timerDurationInvalid": "Enter 1 second to 24 hours. Seconds must be 0–59.",
+  "timerEndTone": "End sound",
+  "timerToneAuto": "Automatic",
+  "timerToneNumber": "Sound {number}",
+  "@timerToneNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "timerPreviewTone": "Preview sound",
+  "timerStart": "Start",
+  "timerPause": "Pause",
+  "timerResume": "Resume",
+  "timerStop": "Stop",
+  "timerFinished": "Timer complete",
+  "timerPaused": "Paused",
+  "timerStarting": "Starting…",
+  "timerStep": "Step {step} of {total}",
+  "@timerStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerNext": "Next · {name}",
+  "@timerNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerRoutineLength": "{duration} · {steps} steps",
+  "@timerRoutineLength": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "timerGroup": "Loop group",
+  "timerGroupName": "Group name",
+  "timerAddGroup": "Add loop group",
+  "timerRenameGroup": "Rename group",
+  "timerAddBlock": "Add to sequence",
+  "timerPickBlock": "Add a preset or loop group",
+  "timerPaletteHint": "Tap a preset to append it, or hold and drag it into place.",
+  "timerEmptySequence": "Add an interval to start building your routine.",
+  "timerNoPalette": "Create an interval preset to add it here.",
+  "timerRepeats": "Repeat count",
+  "timerRepeatBlock": "Repeat {name}",
+  "@timerRepeatBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerRepeatsInvalid": "Enter a whole number from 1 to 99.",
+  "timerMoveUp": "Move up",
+  "timerMoveDown": "Move down",
+  "timerDragBlock": "Drag to move {name}",
+  "@timerDragBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerRemoveBlock": "Remove from sequence",
+  "timerInvalidRoutine": "Use 1–1,000 steps, up to eight levels of nesting, and a total of up to 24 hours. Each group needs an interval.",
+  "timerCannotInsert": "This block would exceed the nesting limit.",
+  "timerDeletePreset": "Delete {name}?",
+  "@timerDeletePreset": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerPlaybackFailed": "Could not start or control the timer.",
+  "timerToneFailed": "Could not play the sound.",
+  "timerClockLabel": "{seconds} seconds remaining",
+  "@timerClockLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  }
 }

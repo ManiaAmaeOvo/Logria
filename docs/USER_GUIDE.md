@@ -1,4 +1,4 @@
-# Using Logria 1.4
+# Using Logria 1.5
 
 [简体中文](USER_GUIDE.zh-CN.md)
 
@@ -6,6 +6,28 @@ Logria is an offline Android fitness, nutrition and body journal. Data stays on
 this device. Start with the Today screen, then use the five bottom tabs.
 In Settings → User manual you can read this guide offline and switch between
 English and Simplified Chinese independently of the app language.
+
+## Training timer
+
+Tap the stopwatch in the top bar. Use **Quick countdown** for a one-time timer,
+or choose **New interval** to save a named countdown with minutes and seconds.
+Leave the end sound on **Automatic** or pick one of the available sounds and
+preview it.
+
+For an interval workout, choose **New routine**. Tap a preset to append it, or
+hold it and drag it into place. Use a row's drag handle to reorder it. **Add to
+sequence** can insert a saved preset or a loop group. Tap `×1` on an interval
+or loop group to repeat it, or use the repeat count above the sequence for the
+whole routine. A saved routine can be used as a group inside another routine.
+
+For three rounds of shadowboxing, save three minutes of work and one minute of
+rest as two intervals. Add work followed by rest, set the routine's repeat count
+to 3, and save. Press Start to run six steps in twelve minutes. The timer advances
+while Android is locked. Its notification can stop the active run when Android
+notifications are enabled. Use the system alarm volume to adjust the end sounds.
+
+Routines keep a copy of the intervals they use. Full backups include both
+interval presets and saved routines.
 
 ## New in 1.4.2
 

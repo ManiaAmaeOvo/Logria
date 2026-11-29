@@ -6,12 +6,28 @@ Summa and does not share its data, repository or services.
 - `lib/app`: Material theme, language restoration and five-tab shell.
 - `lib/core/database`: Drift tables, generated SQLite bindings and migrations.
 - `lib/features/fitness`: training-cycle domain logic, plans and workout history.
+- `lib/features/timers`: interval and routine presets, the drag editor, and playback controls.
 - `lib/features/nutrition`: optional meal nutrients, daily overrides and targets.
 - `lib/features/body`: measurement presets, partial updates and trend rendering.
 - `lib/features/today`: transactional day reads and shared human-readable logs.
 - `lib/features/calendar`: month markers and training-cycle date attribution.
 - `lib/features/settings`: persisted language choice, software details and offline manuals.
 - `lib/l10n/arb`: authoritative English and Simplified Chinese localization.
+
+## Training timer
+
+Each preset is stored as versioned JSON in AppSettings under
+`timers.preset.v1.<id>`. A routine stores snapshots of its interval and group
+tree. Full backups include the preset rows and validate each tree during restore.
+Schema 7 and backup format 1 cover these rows.
+
+The Dart domain expands repeats into at most 1,000 steps and 24 hours, and
+assigns automatic cues by interval ID while honoring manual sounds.
+`TrainingTimerService` owns active playback on Android. It schedules boundaries
+against `SystemClock.elapsedRealtime`, holds a partial wake lock while running,
+and plays the end cues via the alarm audio stream. Flutter reads the active
+state through the timer method channel. Active playback lives in the Android
+process, while saved presets live in SQLite.
 
 ## Data behavior
 

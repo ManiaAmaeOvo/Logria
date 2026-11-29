@@ -1319,4 +1319,177 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get restSlotDescription =>
       'This planned rest slot can be taken earlier during a cycle.';
+
+  @override
+  String get timerTitle => 'Training timer';
+
+  @override
+  String get timerQuick => 'Quick countdown';
+
+  @override
+  String get timerIntervals => 'Interval presets';
+
+  @override
+  String get timerRoutines => 'Timer routines';
+
+  @override
+  String get timerNewInterval => 'New interval';
+
+  @override
+  String get timerNewRoutine => 'New routine';
+
+  @override
+  String get timerEditInterval => 'Edit interval';
+
+  @override
+  String get timerEditRoutine => 'Edit routine';
+
+  @override
+  String get timerNoIntervals => 'Save a countdown to reuse it in a routine.';
+
+  @override
+  String get timerNoRoutines => 'Build a routine from your saved intervals.';
+
+  @override
+  String get timerName => 'Name';
+
+  @override
+  String get timerNameRequired => 'Enter a name (up to 80 characters).';
+
+  @override
+  String get timerMinutes => 'Minutes';
+
+  @override
+  String get timerSeconds => 'Seconds';
+
+  @override
+  String get timerDurationInvalid =>
+      'Enter 1 second to 24 hours. Seconds must be 0–59.';
+
+  @override
+  String get timerEndTone => 'End sound';
+
+  @override
+  String get timerToneAuto => 'Automatic';
+
+  @override
+  String timerToneNumber(int number) {
+    return 'Sound $number';
+  }
+
+  @override
+  String get timerPreviewTone => 'Preview sound';
+
+  @override
+  String get timerStart => 'Start';
+
+  @override
+  String get timerPause => 'Pause';
+
+  @override
+  String get timerResume => 'Resume';
+
+  @override
+  String get timerStop => 'Stop';
+
+  @override
+  String get timerFinished => 'Timer complete';
+
+  @override
+  String get timerPaused => 'Paused';
+
+  @override
+  String get timerStarting => 'Starting…';
+
+  @override
+  String timerStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String timerNext(String name) {
+    return 'Next · $name';
+  }
+
+  @override
+  String timerRoutineLength(String duration, int steps) {
+    return '$duration · $steps steps';
+  }
+
+  @override
+  String get timerGroup => 'Loop group';
+
+  @override
+  String get timerGroupName => 'Group name';
+
+  @override
+  String get timerAddGroup => 'Add loop group';
+
+  @override
+  String get timerRenameGroup => 'Rename group';
+
+  @override
+  String get timerAddBlock => 'Add to sequence';
+
+  @override
+  String get timerPickBlock => 'Add a preset or loop group';
+
+  @override
+  String get timerPaletteHint =>
+      'Tap a preset to append it, or hold and drag it into place.';
+
+  @override
+  String get timerEmptySequence =>
+      'Add an interval to start building your routine.';
+
+  @override
+  String get timerNoPalette => 'Create an interval preset to add it here.';
+
+  @override
+  String get timerRepeats => 'Repeat count';
+
+  @override
+  String timerRepeatBlock(String name) {
+    return 'Repeat $name';
+  }
+
+  @override
+  String get timerRepeatsInvalid => 'Enter a whole number from 1 to 99.';
+
+  @override
+  String get timerMoveUp => 'Move up';
+
+  @override
+  String get timerMoveDown => 'Move down';
+
+  @override
+  String timerDragBlock(String name) {
+    return 'Drag to move $name';
+  }
+
+  @override
+  String get timerRemoveBlock => 'Remove from sequence';
+
+  @override
+  String get timerInvalidRoutine =>
+      'Use 1–1,000 steps, up to eight levels of nesting, and a total of up to 24 hours. Each group needs an interval.';
+
+  @override
+  String get timerCannotInsert => 'This block would exceed the nesting limit.';
+
+  @override
+  String timerDeletePreset(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get timerPlaybackFailed => 'Could not start or control the timer.';
+
+  @override
+  String get timerToneFailed => 'Could not play the sound.';
+
+  @override
+  String timerClockLabel(int seconds) {
+    return '$seconds seconds remaining';
+  }
 }

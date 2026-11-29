@@ -60,8 +60,8 @@ void main() {
         await tester.tap(find.text(l.changelog));
         await settle();
         final title = language == 'zh'
-            ? '1.4.4 — 2026-11-28（Android build 20）'
-            : '1.4.4 — 2026-11-28 (Android build 20)';
+            ? '1.5.0 — 2026-11-29（Android build 21）'
+            : '1.5.0 — 2026-11-29 (Android build 21)';
         expect(find.text(title), findsOneWidget);
         expect(find.byType(SegmentedButton<String>), findsNothing);
         const oldTitle = '1.1.0 — 2026-10-04';
@@ -88,8 +88,8 @@ void main() {
         await settle();
         expect(find.text(other == 'zh' ? '更新日志' : 'Changelog'), findsOneWidget);
         final otherTitle = other == 'zh'
-            ? '1.4.4 — 2026-11-28（Android build 20）'
-            : '1.4.4 — 2026-11-28 (Android build 20)';
+            ? '1.5.0 — 2026-11-29（Android build 21）'
+            : '1.5.0 — 2026-11-29 (Android build 21)';
         expect(find.text(otherTitle), findsOneWidget);
         expect(tester.getTopLeft(find.text(otherTitle)).dy, lessThan(650));
         expect(find.text(title), findsNothing);

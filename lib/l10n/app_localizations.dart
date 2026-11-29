@@ -2432,6 +2432,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This planned rest slot can be taken earlier during a cycle.'**
   String get restSlotDescription;
+
+  /// No description provided for @timerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training timer'**
+  String get timerTitle;
+
+  /// No description provided for @timerQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick countdown'**
+  String get timerQuick;
+
+  /// No description provided for @timerIntervals.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval presets'**
+  String get timerIntervals;
+
+  /// No description provided for @timerRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer routines'**
+  String get timerRoutines;
+
+  /// No description provided for @timerNewInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'New interval'**
+  String get timerNewInterval;
+
+  /// No description provided for @timerNewRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'New routine'**
+  String get timerNewRoutine;
+
+  /// No description provided for @timerEditInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit interval'**
+  String get timerEditInterval;
+
+  /// No description provided for @timerEditRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get timerEditRoutine;
+
+  /// No description provided for @timerNoIntervals.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a countdown to reuse it in a routine.'**
+  String get timerNoIntervals;
+
+  /// No description provided for @timerNoRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a routine from your saved intervals.'**
+  String get timerNoRoutines;
+
+  /// No description provided for @timerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get timerName;
+
+  /// No description provided for @timerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name (up to 80 characters).'**
+  String get timerNameRequired;
+
+  /// No description provided for @timerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get timerMinutes;
+
+  /// No description provided for @timerSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get timerSeconds;
+
+  /// No description provided for @timerDurationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 second to 24 hours. Seconds must be 0–59.'**
+  String get timerDurationInvalid;
+
+  /// No description provided for @timerEndTone.
+  ///
+  /// In en, this message translates to:
+  /// **'End sound'**
+  String get timerEndTone;
+
+  /// No description provided for @timerToneAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get timerToneAuto;
+
+  /// No description provided for @timerToneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound {number}'**
+  String timerToneNumber(int number);
+
+  /// No description provided for @timerPreviewTone.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview sound'**
+  String get timerPreviewTone;
+
+  /// No description provided for @timerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get timerStart;
+
+  /// No description provided for @timerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get timerPause;
+
+  /// No description provided for @timerResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get timerResume;
+
+  /// No description provided for @timerStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get timerStop;
+
+  /// No description provided for @timerFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer complete'**
+  String get timerFinished;
+
+  /// No description provided for @timerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get timerPaused;
+
+  /// No description provided for @timerStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get timerStarting;
+
+  /// No description provided for @timerStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String timerStep(int step, int total);
+
+  /// No description provided for @timerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next · {name}'**
+  String timerNext(String name);
+
+  /// No description provided for @timerRoutineLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} · {steps} steps'**
+  String timerRoutineLength(String duration, int steps);
+
+  /// No description provided for @timerGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Loop group'**
+  String get timerGroup;
+
+  /// No description provided for @timerGroupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get timerGroupName;
+
+  /// No description provided for @timerAddGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add loop group'**
+  String get timerAddGroup;
+
+  /// No description provided for @timerRenameGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename group'**
+  String get timerRenameGroup;
+
+  /// No description provided for @timerAddBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to sequence'**
+  String get timerAddBlock;
+
+  /// No description provided for @timerPickBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a preset or loop group'**
+  String get timerPickBlock;
+
+  /// No description provided for @timerPaletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a preset to append it, or hold and drag it into place.'**
+  String get timerPaletteHint;
+
+  /// No description provided for @timerEmptySequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interval to start building your routine.'**
+  String get timerEmptySequence;
+
+  /// No description provided for @timerNoPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an interval preset to add it here.'**
+  String get timerNoPalette;
+
+  /// No description provided for @timerRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat count'**
+  String get timerRepeats;
+
+  /// No description provided for @timerRepeatBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat {name}'**
+  String timerRepeatBlock(String name);
+
+  /// No description provided for @timerRepeatsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 99.'**
+  String get timerRepeatsInvalid;
+
+  /// No description provided for @timerMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get timerMoveUp;
+
+  /// No description provided for @timerMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get timerMoveDown;
+
+  /// No description provided for @timerDragBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move {name}'**
+  String timerDragBlock(String name);
+
+  /// No description provided for @timerRemoveBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from sequence'**
+  String get timerRemoveBlock;
+
+  /// No description provided for @timerInvalidRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1–1,000 steps, up to eight levels of nesting, and a total of up to 24 hours. Each group needs an interval.'**
+  String get timerInvalidRoutine;
+
+  /// No description provided for @timerCannotInsert.
+  ///
+  /// In en, this message translates to:
+  /// **'This block would exceed the nesting limit.'**
+  String get timerCannotInsert;
+
+  /// No description provided for @timerDeletePreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String timerDeletePreset(String name);
+
+  /// No description provided for @timerPlaybackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start or control the timer.'**
+  String get timerPlaybackFailed;
+
+  /// No description provided for @timerToneFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not play the sound.'**
+  String get timerToneFailed;
+
+  /// No description provided for @timerClockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds remaining'**
+  String timerClockLabel(int seconds);
 }
 
 class _AppLocalizationsDelegate

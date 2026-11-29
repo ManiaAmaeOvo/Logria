@@ -1,6 +1,11 @@
-# 1.4.4 testing guide
+# 1.5.0 testing guide
 
-Use public 1.4.4 build 20 for shared testing. The 154-test suite covers drag
+Use public 1.5.0 build 21 for shared testing. The 160-test suite includes nested
+repeats, drag-and-drop sequencing, keyboard-safe saving, sound assignment and
+preset backup/restore. For a device smoke test, start a two-interval routine, lock
+the screen, and check both end sounds and the completed state after unlocking.
+
+The 1.4.4 build 20 154-test suite covers drag
 alignment, in-place replacement with confirmation, and English and pinyin initials.
 
 The 1.4.3 build 18 suite covers collapsed

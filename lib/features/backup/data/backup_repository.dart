@@ -6,6 +6,8 @@ import '../../../core/database/app_database.dart';
 import '../../fitness/domain/workout_editor_draft.dart';
 import '../../nutrition/domain/meal_ingredient.dart';
 import '../../nutrition/domain/nutrient_values.dart';
+import '../../timers/data/timer_repository.dart';
+import '../../timers/domain/timer_preset.dart';
 
 class BackupRepository {
   BackupRepository(this.database);
@@ -170,7 +172,12 @@ class BackupRepository {
       }
       // Validate nested snapshots/settings before committing a replacement.
       for (final row in await database.select(database.appSettings).get()) {
-        if (row.keyName.startsWith('fitness.draft.')) {
+        if (row.keyName.startsWith(TimerRepository.keyPrefix)) {
+          TimerPreset.decode(
+            row.keyName.substring(TimerRepository.keyPrefix.length),
+            row.value,
+          );
+        } else if (row.keyName.startsWith('fitness.draft.')) {
           final draft = WorkoutEditorDraft.decode(row.value).exercises;
           for (final exercise in draft) {
             if (exercise is! Map ||

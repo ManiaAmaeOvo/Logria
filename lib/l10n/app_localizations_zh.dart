@@ -1265,4 +1265,174 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get restSlotDescription => '该预设休息日可以在循环中提前使用。';
+
+  @override
+  String get timerTitle => '训练计时器';
+
+  @override
+  String get timerQuick => '快速倒计时';
+
+  @override
+  String get timerIntervals => '计时片段';
+
+  @override
+  String get timerRoutines => '计时方案';
+
+  @override
+  String get timerNewInterval => '新建片段';
+
+  @override
+  String get timerNewRoutine => '新建方案';
+
+  @override
+  String get timerEditInterval => '编辑片段';
+
+  @override
+  String get timerEditRoutine => '编辑方案';
+
+  @override
+  String get timerNoIntervals => '保存常用倒计时，即可在方案中重复使用。';
+
+  @override
+  String get timerNoRoutines => '把已保存的片段编排成一个连续训练方案。';
+
+  @override
+  String get timerName => '名称';
+
+  @override
+  String get timerNameRequired => '请输入名称（最多 80 字符）。';
+
+  @override
+  String get timerMinutes => '分钟';
+
+  @override
+  String get timerSeconds => '秒';
+
+  @override
+  String get timerDurationInvalid => '请输入 1 秒至 24 小时的时长，秒数须为 0–59。';
+
+  @override
+  String get timerEndTone => '结束提示音';
+
+  @override
+  String get timerToneAuto => '自动分配';
+
+  @override
+  String timerToneNumber(int number) {
+    return '提示音 $number';
+  }
+
+  @override
+  String get timerPreviewTone => '试听';
+
+  @override
+  String get timerStart => '开始';
+
+  @override
+  String get timerPause => '暂停';
+
+  @override
+  String get timerResume => '继续';
+
+  @override
+  String get timerStop => '结束';
+
+  @override
+  String get timerFinished => '计时完成';
+
+  @override
+  String get timerPaused => '已暂停';
+
+  @override
+  String get timerStarting => '正在启动…';
+
+  @override
+  String timerStep(int step, int total) {
+    return '第 $step / $total 段';
+  }
+
+  @override
+  String timerNext(String name) {
+    return '下一段 · $name';
+  }
+
+  @override
+  String timerRoutineLength(String duration, int steps) {
+    return '$duration · $steps 段';
+  }
+
+  @override
+  String get timerGroup => '循环组';
+
+  @override
+  String get timerGroupName => '循环组名称';
+
+  @override
+  String get timerAddGroup => '添加循环组';
+
+  @override
+  String get timerRenameGroup => '重命名循环组';
+
+  @override
+  String get timerAddBlock => '添加到此序列';
+
+  @override
+  String get timerPickBlock => '添加预设或循环组';
+
+  @override
+  String get timerPaletteHint => '点按预设添加到末尾，或长按拖到指定位置。';
+
+  @override
+  String get timerEmptySequence => '添加一个片段，开始编排计时方案。';
+
+  @override
+  String get timerNoPalette => '先在训练计时器里创建一个计时片段。';
+
+  @override
+  String get timerRepeats => '重复次数';
+
+  @override
+  String timerRepeatBlock(String name) {
+    return '设置「$name」的重复次数';
+  }
+
+  @override
+  String get timerRepeatsInvalid => '请输入 1 至 99 之间的整数。';
+
+  @override
+  String get timerMoveUp => '上移';
+
+  @override
+  String get timerMoveDown => '下移';
+
+  @override
+  String timerDragBlock(String name) {
+    return '拖动「$name」调整位置';
+  }
+
+  @override
+  String get timerRemoveBlock => '从序列中移除';
+
+  @override
+  String get timerInvalidRoutine =>
+      '方案须包含 1 至 1,000 段，总长不超过 24 小时，最多嵌套八层。每个组内都须有计时片段。';
+
+  @override
+  String get timerCannotInsert => '此操作会超过嵌套层数上限。';
+
+  @override
+  String timerDeletePreset(String name) {
+    return '删除「$name」？';
+  }
+
+  @override
+  String get timerPlaybackFailed => '无法启动或控制计时器。';
+
+  @override
+  String get timerToneFailed => '无法播放提示音。';
+
+  @override
+  String timerClockLabel(int seconds) {
+    return '剩余 $seconds 秒';
+  }
 }

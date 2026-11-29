@@ -1,5 +1,21 @@
 # Release process
 
+## 1.5.0 build 21
+
+Adds the training timer with reusable intervals, drag-and-drop routines, nested
+loops, and Android lock-screen playback. SQLite schema 7 and backup format 1
+cover the new preset rows. See `docs/releases/1.5.0.md` for bilingual release notes.
+
+All 160 tests, static analysis, formatting, and the release APK build passed.
+The Android 16 emulator upgraded from build 20 and retained its saved review.
+The APK uses application ID `com.logria.logria`, versionCode 21, and the same
+signing certificate as build 20. The release declares no Internet or broad
+storage permissions.
+
+- APK: `build/releases/v1.5.0/logria-v1.5.0-android.apk`
+- APK SHA-256: `52e8ca6a0605ea77dbc0f024c09ff58e739ddf6a39cb15d2951bfe8304ab22d1`
+- Certificate SHA-256: `d8419bb31e02ad9916fb3ccd57ab4bb59a1fcc6b91e8e4b3e1b47900ea611aa0`
+
 ## 1.4.4 build 20
 
 Public build of the local build 19 exercise editor improvements. Release notes
@@ -144,7 +160,7 @@ The universal APK is `build/app/outputs/flutter-apk/app-release.apk`. It include
 the supported Android ABIs. A debug APK remains available through
 `flutter build apk --debug` for local development.
 
-For versions 1.0.0 through 1.4.4, release mode uses the existing local development
+For versions 1.0.0 through 1.5.0, release mode uses the existing local development
 signing certificate. This preserves update compatibility with earlier test APKs
 from this machine. It is not a production Google Play signing setup. CI-produced
 APKs use that runner's development certificate and are not interchangeable
@@ -156,12 +172,12 @@ keystore or signing credentials to Git.
 
 ## Publish
 
-After checks pass, commit the release, tag `v1.4.4`, push the branch and tag, then
+After checks pass, commit the release, tag the new version, push the branch and tag, then
 create a GitHub release with the APK, its SHA-256 checksum and release notes.
 Release attachments should contain binaries/checksums only, never user databases.
 
-The 1.4.4 assets are `logria-v1.4.4-android.apk` and `SHA256SUMS`. Publish
-`docs/releases/1.4.4.md` as the bilingual release notes, and set it as the
+The 1.5.0 assets are `logria-v1.5.0-android.apk` and `SHA256SUMS`. Publish
+`docs/releases/1.5.0.md` as the bilingual release notes, and set it as the
 latest stable release. Confirm the uploaded APK digest matches the local checksum.
 
 ## Upgrade from 1.0.0

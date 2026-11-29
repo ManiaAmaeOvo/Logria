@@ -13,6 +13,8 @@ class MainActivity : FlutterActivity() {
     private val limit = 32 * 1024 * 1024
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.logria.logria/timers")
+            .setMethodCallHandler { call, result -> TrainingTimerService.handle(this, call, result) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.logria.logria/documents").setMethodCallHandler { call, result ->
             if (call.method != "save" && call.method != "open") { result.notImplemented(); return@setMethodCallHandler }
             if (pending != null) { result.error("busy", "A document picker is already open", null); return@setMethodCallHandler }

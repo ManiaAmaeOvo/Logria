@@ -2,6 +2,17 @@
 
 [简体中文](CHANGELOG.zh-CN.md)
 
+## 1.5.0 — 2026-11-29 (Android build 21)
+
+- Open the training timer from the top bar for a quick countdown or save
+  a named interval for later.
+- Drag interval presets and saved routines into a sequence. Set repeats on
+  a single interval, a nested loop group, or the whole routine.
+- End sounds distinguish intervals and stay consistent across repeats. Choose
+  and preview a sound to override automatic assignment.
+- The timer advances on Android while the screen is locked. Saved interval
+  and routine presets are included in full backups.
+
 ## 1.4.4 — 2026-11-28 (Android build 20)
 
 - Collapsed exercise cards follow the touch position when dragged.
